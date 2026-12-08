@@ -18,10 +18,9 @@ The seed builds the same schema on **Postgres** and **Oracle**, and every releas
 
 ---
 > 
-> **v2.0.3 -- one test driver for the load harness.** Esquire 2.0.3 has one kind of sign-in, so the two
-> test drivers that backed the token relay clients, Test Drivers S and M, leave the seed, on both Postgres
-> and Oracle. The load harness signs in as the one Test Driver that is left. A Postgres patch removes the
-> two from a database that is already seeded and sets its version to 2.0.3.
+> **v2.0.4: the BLINKY role.**
+> Esquire 2.0.4 adds a WebSocket for money commands, used by its own app, blinky, and guarded by an app role,
+> BLINKY.
 > 
 > The 1.2 line goes on in parallel. Its last release is
 > [v1.2.15](https://github.com/mir0n-pro/esquire.db.seed/tree/release/v1.2.15?tab=readme-ov-file).
@@ -54,4 +53,4 @@ is written out in [Database schema and migrations](https://github.com/mir0n-pro/
 
 **[release_notes.txt](doc/release_notes.txt)** -- the release notes, newest first.
 
-**[report_v2.0.3.md](doc/reports/report_v2.0.3.md)** -- the report of this release.
+**[report_v2.0.4.md](doc/reports/report_v2.0.4.md)**: the report of this release.
