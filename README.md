@@ -18,9 +18,13 @@ The seed builds the same schema on **Postgres** and **Oracle**, and every releas
 
 ---
 > 
-> **v2.0.4: the BLINKY role.**
-> Esquire 2.0.4 adds a WebSocket for money commands, used by its own app, blinky, and guarded by an app role,
-> BLINKY.
+> **v2.0.6: the entity types without flags.**
+> The table of the entity types had five columns of flags: account, user, organization, shortcut, and flags for the
+> screen. No program reads them, because the services describe a kind in their kinds file. The columns are removed, on
+> Postgres and on Oracle. The table keeps the numbers of the kinds, because the permissions refer to them.
+> 
+> A Postgres patch does the same on a database that is in use, and sets its version to 2.0.6. The services work with
+> and without the columns, so the patch can run at any time.
 > 
 > The 1.2 line goes on in parallel. Its last release is
 > [v1.2.15](https://github.com/mir0n-pro/esquire.db.seed/tree/release/v1.2.15?tab=readme-ov-file).
@@ -53,4 +57,4 @@ is written out in [Database schema and migrations](https://github.com/mir0n-pro/
 
 **[release_notes.txt](doc/release_notes.txt)** -- the release notes, newest first.
 
-**[report_v2.0.4.md](doc/reports/report_v2.0.4.md)**: the report of this release.
+**[report_v2.0.6.md](doc/reports/report_v2.0.6.md)**: the report of this release.

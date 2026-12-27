@@ -1,3 +1,10 @@
+12/26/2026 v2.0.6 the flags of the entity types removed
+   - the entity type table keeps the number, the name and the description of a kind; what a kind is and does is
+     defined in the kinds file of the services
+   - a Postgres forward migration removes the flags from a database that is already seeded
+   - the recorded database version moves to 2.0.6
+   - both Oracle and Postgres branches (the forward-migration patch is Postgres-only)
+
 11/27/2026 v2.0.4 the BLINKY role
    - a new permission to run the Esquire socket interface, and a new app role, BLINKY, that grants it
    - the main admin and the Test Driver get BLINKY

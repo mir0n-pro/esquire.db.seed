@@ -1,5 +1,15 @@
 oracle seed changes
 
+12/26/2026 v2.0.6 the flags of the entity types removed; DB_VERSION -> 2.0.6
+create\tables.tab
+   - ESQ_ENTITY_TYPE: ET_ACC_FLG, ET_USR_FLG, ET_ORG_FLG, ET_LINK_FLG and ET_TREE_FLGS removed
+create\tables.cc
+   - ESQ_ET_ACC_FLG_CC, ESQ_ET_USR_FLG_CC, ESQ_ET_ORG_FLG_CC, ESQ_ET_LINK_FLG_CC removed
+fill\esq_entity_type.sql
+   - the flags are no longer filled
+fill\root.sql
+   - DB_VERSION 2.0.4 -> 2.0.6
+
 11/27/2026 v2.0.4 the BLINKY role; DB_VERSION -> 2.0.4
 fill\esq_permission.sql
    - permission 110 'Esquire Socket' (type 984, Apps)

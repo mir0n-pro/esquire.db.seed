@@ -11,11 +11,6 @@
 --  
 
 CREATE OR REPLACE PROCEDURE temp_entity_type (aID IN NUMBER,
-    aAccFlag    IN VARCHAR2,
-    aUserFlag   IN VARCHAR2,
-    aOrgFlag    IN VARCHAR2,
-    aLinkFlag   IN VARCHAR2,
-    aTreeFlags  IN VARCHAR2,
     aName       IN VARCHAR2,
     aDesc       IN VARCHAR2) IS
 BEGIN
@@ -23,21 +18,11 @@ BEGIN
   INSERT INTO ESQ_ENTITY_TYPE (
     ET_PK,
     ET_NAME,
-    ET_DESC,
-    ET_ACC_FLG,
-    ET_USR_FLG,
-    ET_ORG_FLG,
-    ET_LINK_FLG,
-    ET_TREE_FLGS
+    ET_DESC
   ) VALUES (
     aID,          -- ET_PK,
     aName,        -- ET_NAME,
-    aDesc,        -- ET_DESC,
-    aAccFlag,     -- ET_ACC_FLG,
-    aUserFlag,    -- ET_USR_FLG,
-    aOrgFlag,     -- ET_ORG_FLG,
-    aLinkFlag,    -- ET_LINK_FLG,
-    aTreeFlags    -- ET_TREE_FLGS,
+    aDesc         -- ET_DESC
   );
   commit;
 END;                                                    
@@ -47,32 +32,32 @@ DELETE FROM ESQ_ENTITY_TYPE;
 COMMIT;
 BEGIN
 
---                  aID,  aAcc,aUser,aOrg,aLink,   aTree,             aName, aDesc)
-  temp_entity_type (  0,   'N', 'N',  'N',  'N',   'BT',               'System',  'System root');
-  temp_entity_type (  2,   'N', 'N',  'N',  'N',  'BTb',          'Sys admin-s',  'Admin-s folder');
-  temp_entity_type (  4,   'N', 'N',  'N',  'N',  'BTb',          'All admin-s',  'Admin-s folder');
-  temp_entity_type (  6,   'N', 'N',  'N',  'N',  'BTb',         'All accounts',  'Accounts folder');
-  temp_entity_type (  8,   'N', 'N',  'N',  'N',  'BTb',          'All clients',  'Clients folder');
-  temp_entity_type ( 10,   'N', 'N',  'N',  'N',  'BTb',        'All merchants',  'Merchants folder');
+--                  aID,             aName, aDesc)
+  temp_entity_type (  0,               'System',  'System root');
+  temp_entity_type (  2,          'Sys admin-s',  'Admin-s folder');
+  temp_entity_type (  4,          'All admin-s',  'Admin-s folder');
+  temp_entity_type (  6,         'All accounts',  'Accounts folder');
+  temp_entity_type (  8,          'All clients',  'Clients folder');
+  temp_entity_type ( 10,        'All merchants',  'Merchants folder');
 
-  temp_entity_type ( 20,   'N', 'N',  'Y',  'N',  'BTb',         'Organization',  'Organization unit');
-  temp_entity_type ( 21,   'N', 'N',  'N',  'Y',  'BTb',         'Organization',  'Shortcut to Organization unit');
+  temp_entity_type ( 20,         'Organization',  'Organization unit');
+  temp_entity_type ( 21,         'Organization',  'Shortcut to Organization unit');
 
-  temp_entity_type ( 30,   'N', 'Y',  'N',  'N',    'b',             'SysAdmin',  'System Administrator profile');
-  temp_entity_type ( 31,   'N', 'N',  'N',  'Y',    'b',             'SysAdmin',  'Shortcut to System Administrator profile');
-  temp_entity_type ( 32,   'N', 'Y',  'N',  'N',    'b',                'Admin',  'Administrator profile');
-  temp_entity_type ( 33,   'N', 'N',  'N',  'Y',    'b',                'Admin',  'Shortcut to Administrator profile');
-  temp_entity_type ( 34,   'N', 'Y',  'N',  'N',  'BTb',               'Client',  'Client profile');
-  temp_entity_type ( 35,   'N', 'N',  'N',  'Y',    'b',               'Client',  'Shortcut to client profile');
-  temp_entity_type ( 36,   'N', 'Y',  'N',  'N',  'BTb',             'Merchant',  'Merchant profile');
-  temp_entity_type ( 37,   'N', 'N',  'N',  'Y',    'b',             'Merchant',  'Shortcut to merchant profile');
+  temp_entity_type ( 30,             'SysAdmin',  'System Administrator profile');
+  temp_entity_type ( 31,             'SysAdmin',  'Shortcut to System Administrator profile');
+  temp_entity_type ( 32,                'Admin',  'Administrator profile');
+  temp_entity_type ( 33,                'Admin',  'Shortcut to Administrator profile');
+  temp_entity_type ( 34,               'Client',  'Client profile');
+  temp_entity_type ( 35,               'Client',  'Shortcut to client profile');
+  temp_entity_type ( 36,             'Merchant',  'Merchant profile');
+  temp_entity_type ( 37,             'Merchant',  'Shortcut to merchant profile');
 
-  temp_entity_type ( 50,   'Y', 'N',  'N',  'N',    'b',       'Client Account',  'Client Account');
-  temp_entity_type ( 51,   'N', 'N',  'N',  'Y',    'b',       'Client Account',  'Shortcut to client account');
-  temp_entity_type ( 52,   'Y', 'N',  'N',  'N',    'b',     'Merchant Account',  'Merchant Account');
-  temp_entity_type ( 53,   'N', 'N',  'N',  'Y',    'b',     'Merchant Account',  'Shortcut to merchant account');
-  temp_entity_type ( 54,   'Y', 'N',  'N',  'N',    'b', 'Paper Client Account',  'Paper Client Account');
-  temp_entity_type ( 55,   'N', 'N',  'N',  'Y',    'b', 'Paper Client Account',  'Shortcut to Paper Client Account');
+  temp_entity_type ( 50,       'Client Account',  'Client Account');
+  temp_entity_type ( 51,       'Client Account',  'Shortcut to client account');
+  temp_entity_type ( 52,     'Merchant Account',  'Merchant Account');
+  temp_entity_type ( 53,     'Merchant Account',  'Shortcut to merchant account');
+  temp_entity_type ( 54, 'Paper Client Account',  'Paper Client Account');
+  temp_entity_type ( 55, 'Paper Client Account',  'Shortcut to Paper Client Account');
 
 END;
 /
