@@ -10,6 +10,7 @@
 -- History:
 -- 06/04/2026 mir0n created: drops the *_log audit tables
 -- 08/11/2026 mir0n v1.2.12 ESQ_BANK_INFO_LOG dropped from the drop list
+-- 12/27/2026 mir0n v2.0.7 ESQ_USER_GROUP_LOG added to the drop list
 
 SET SERVEROUTPUT ON SIZE 200000
 declare
@@ -22,6 +23,7 @@ declare
     ,'ESQ_AUTH_LOG'
     ,'ESQ_ORG_LOG'
     ,'ESQ_ACCOUNT_LOG'
+    ,'ESQ_USER_GROUP_LOG'
     ,'ESQ_USR_PAR_LOG'
     ,'ESQ_ORG_PAR_LOG'
   );

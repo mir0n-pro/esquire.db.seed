@@ -22,8 +22,9 @@ Both files are kept in sync. ON DELETE behavior is identical across both vendors
 | ESQ_ORG_ORG_FK | ESQ_ORG | ORG_ORG_PK | ESQ_ORG | ORG_PK |
 | ESQ_USR_ORG_FK | ESQ_USER | USR_ORG_PK | ESQ_ORG | ORG_PK |
 | ESQ_ACCT_USR_FK | ESQ_ACCOUNT | ACC_USR_PK | ESQ_USER | USR_PK |
+| ESQ_USG_ORG_FK | ESQ_USER_GROUP | USG_ORG_PK | ESQ_ORG | ORG_PK |
 
-Self-referential org hierarchy and the three main entity tiers are all RESTRICT: a parent org, org, or user cannot be deleted while child records exist.
+Self-referential org hierarchy and the entity tables are all RESTRICT: a parent org, org, or user cannot be deleted while child records exist.
 
 ---
 
@@ -34,9 +35,10 @@ Self-referential org hierarchy and the three main entity tiers are all RESTRICT:
 | ESQ_ORG_EP_FK | ESQ_ORG | ORG_PK | ESQ_ENTITY_PATH | EP_PK |
 | ESQ_USR_EP_FK | ESQ_USER | USR_PK | ESQ_ENTITY_PATH | EP_PK |
 | ESQ_ACC_EP_FK | ESQ_ACCOUNT | ACC_PK | ESQ_ENTITY_PATH | EP_PK |
+| ESQ_USG_EP_FK | ESQ_USER_GROUP | USG_PK | ESQ_ENTITY_PATH | EP_PK |
 
 Each entity shares its key with a row in `ESQ_ENTITY_PATH`, which records where that entity sits in the
-tree. The key is the same value on both sides, and entity keys are unique across all three tables, so one
+tree. The key is the same value on both sides, and entity keys are unique across all four tables, so one
 key is enough to find the path without knowing which table the entity is in.
 
 ---
@@ -89,6 +91,17 @@ Address is a shared reference — unlinked (SET NULL) when the referenced record
 
 ---
 
+## User group members (CASCADE from user and from group)
+
+| Constraint | Child table | Child column(s) | Parent table | Parent column | ON DELETE |
+|---|---|---|---|---|---|
+| UU_USR_FK | ESQ_USR_USG | UU_USR_PK | ESQ_USER | USR_PK | CASCADE |
+| UU_USG_FK | ESQ_USR_USG | UU_USG_PK | ESQ_USER_GROUP | USG_PK | CASCADE |
+
+A row says that a user is in a group. It goes with the user, and it goes with the group.
+
+---
+
 ## Roles and permissions (RESTRICT)
 
 | Constraint | Child table | Child column(s) | Parent table | Parent column |
@@ -137,12 +150,14 @@ Cascaded automatically on `DELETE FROM ESQ_USER`:
 4. `ESQ_USR_ROLE` — CASCADE (`UR_USR_FK`)
 5. `ESQ_USR_PAR` — CASCADE (`ESQ_UPR_USR_FK`)
 6. `ESQ_PERSON` — CASCADE (`ESQ_PE_USR_FK`) — the address FKs on person are SET NULL (irrelevant, person row is being deleted)
+7. `ESQ_USR_USG`: CASCADE (`UU_USR_FK`)
 
 ### Org delete
 
 Pre-condition check (DB level — RESTRICT FKs):
 - `ESQ_USER.USR_ORG_PK` → `ESQ_ORG.ORG_PK` (RESTRICT) — no child users may exist.
 - `ESQ_ORG.ORG_ORG_PK` → `ESQ_ORG.ORG_PK` (RESTRICT) — no child orgs may exist.
+- `ESQ_USER_GROUP.USG_ORG_PK` -> `ESQ_ORG.ORG_PK` (RESTRICT): no user groups may exist.
 
 No application-level restriction. Cascaded automatically on `DELETE FROM ESQ_ORG`:
 1. `ESQ_ORG_PAR` — CASCADE (`ESQ_OPR_ORG_FK`)
@@ -160,4 +175,4 @@ No cascaded children — account has no owned child tables.
 
 ---
 
-_Last updated: 2026-03-27_
+_Last updated: 2026-12-28_

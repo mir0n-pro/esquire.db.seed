@@ -10,6 +10,7 @@
 -- History:
 -- 03/03/2026 mir0n role_admin_flg -> role_pt_pk (980: Admin, 982: Tools)
 -- 11/26/2026 mir0n v2.0.4 role BLINKY (role_pk=11, type 984) for user kinds 30, 32, 34, 36, with permission 110
+-- 12/27/2026 mir0n v2.0.7 permission 60 for the admin roles: allowed for role_pk 1, 2 and 3, not for 4 and 5
 
 -----------------------------------
 PROMPT SYSADMIN
@@ -51,6 +52,9 @@ PROMPT SYSADMIN
     -- Paper Clinet Account
     INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
            VALUES            (         1,        54, 'Y,Y,Y,N,Y,');
+    -- User Group: create, maintain, delete
+    INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
+           VALUES            (         1,        60, 'Y,Y,Y,');
     COMMIT;
 
 -----------------------------------
@@ -86,6 +90,9 @@ PROMPT SUPERVIZOR
     -- Paper Clinet Account
     INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
            VALUES            (         2,        54, 'Y,Y,Y,N,Y,');
+    -- User Group: create, maintain, delete
+    INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
+           VALUES            (         2,        60, 'Y,Y,Y,');
     COMMIT;
 
 
@@ -118,6 +125,9 @@ PROMPT MANAGER
     -- Paper Clinet Account
     INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
            VALUES            (         3,        54, 'Y,Y,Y,N,Y,');
+    -- User Group: create, maintain, delete
+    INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
+           VALUES            (         3,        60, 'Y,Y,Y,');
     COMMIT;
 
 -----------------------------------
@@ -149,6 +159,9 @@ PROMPT OPERATOR
     -- Paper Clinet Account
     INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
            VALUES            (         4,        54, 'Y,Y,Y,N,Y,');
+    -- User Group: create, maintain, delete
+    INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
+           VALUES            (         4,        60, 'N,N,N,');
     COMMIT;
 
 -----------------------------------
@@ -180,6 +193,9 @@ PROMPT SUPPORT
     -- Paper Clinet Account
     INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
            VALUES            (         5,        54, 'Y,Y,Y,N,Y,');
+    -- User Group: create, maintain, delete
+    INSERT INTO esq_role_prm (rp_role_pk, rp_prm_pk, rp_allowed_flgs) 
+           VALUES            (         5,        60, 'N,N,N,');
     COMMIT;
 
 -----------------------------------

@@ -17,6 +17,7 @@
 -- 07/23/2026 mir0n v1.2.11 FK index on ESQ_USR_ROLE(UR_ROLE_PK) renamed UR_ROLE_FK_FK_I -> UR_ROLE_FK_I
 --                  (double-_FK typo; matches the echo and the UR_USR_FK_I sibling)
 -- 08/11/2026 mir0n v1.2.12 ESQ_BI_PK, ESQ_PE_BI_FK and ESQ_PE_BI_FK_I removed with the bank-info table
+-- 12/27/2026 mir0n v2.0.7 keys and indexes of ESQ_USER_GROUP and ESQ_USR_USG; the members go with the user and with the group
 -----------------------------------
   
 \echo -n Creating Primary Key on 'ESQ_ENTITY_PATH\n'
@@ -356,4 +357,44 @@ CREATE INDEX UR_USR_FK_I ON ESQ_USR_ROLE
 ALTER TABLE ESQ_USR_ROLE
  ADD CONSTRAINT ESQ_USR_ROLE_PK PRIMARY KEY 
   (UR_ROLE_PK,UR_USR_PK);
+
+\echo -n Creating Primary Key on 'ESQ_USER_GROUP\n'
+ALTER TABLE ESQ_USER_GROUP
+ ADD CONSTRAINT ESQ_USG_PK PRIMARY KEY
+  (USG_PK);
+\echo -n Creating Primary Key on 'ESQ_USR_USG\n'
+ALTER TABLE ESQ_USR_USG
+ ADD CONSTRAINT ESQ_USR_USG_PK PRIMARY KEY
+  (UU_USG_PK,UU_USR_PK);
+
+\echo -n Creating Foreign Keys on 'ESQ_USER_GROUP\n'
+ALTER TABLE ESQ_USER_GROUP
+ ADD CONSTRAINT ESQ_USG_EP_FK FOREIGN KEY
+  (USG_PK) REFERENCES ESQ_ENTITY_PATH
+  (EP_PK);
+\echo -n Creating Foreign Keys on 'ESQ_USER_GROUP\n'
+ALTER TABLE ESQ_USER_GROUP
+ ADD CONSTRAINT ESQ_USG_ORG_FK FOREIGN KEY
+  (USG_ORG_PK) REFERENCES ESQ_ORG
+  (ORG_PK);
+\echo -n Creating Foreign Keys on 'ESQ_USR_USG\n'
+ALTER TABLE ESQ_USR_USG
+ ADD CONSTRAINT UU_USR_FK FOREIGN KEY
+  (UU_USR_PK) REFERENCES ESQ_USER
+  (USR_PK) ON DELETE CASCADE;
+\echo -n Creating Foreign Keys on 'ESQ_USR_USG\n'
+ALTER TABLE ESQ_USR_USG
+ ADD CONSTRAINT UU_USG_FK FOREIGN KEY
+  (UU_USG_PK) REFERENCES ESQ_USER_GROUP
+  (USG_PK) ON DELETE CASCADE;
+
+\echo -n Creating Index 'ESQ_USG_ORG_FK_I\n'
+CREATE INDEX ESQ_USG_ORG_FK_I ON ESQ_USER_GROUP
+  (USG_ORG_PK);
+\echo -n Creating Index 'UU_USR_FK_I\n'
+CREATE INDEX UU_USR_FK_I ON ESQ_USR_USG
+  (UU_USR_PK);
+\echo -n Creating Index 'UU_USG_FK_I\n'
+CREATE INDEX UU_USG_FK_I ON ESQ_USR_USG
+  (UU_USG_PK);
 

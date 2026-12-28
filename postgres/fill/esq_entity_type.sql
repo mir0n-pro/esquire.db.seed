@@ -8,6 +8,7 @@
 --
 -----------------------------------
 -- History:
+-- 12/27/2026 mir0n v2.0.7 kinds 60 and 61, the user group and its shortcut
 --  
 
 CREATE OR REPLACE PROCEDURE temp_entity_type (
@@ -57,6 +58,9 @@ BEGIN
   CALL temp_entity_type ( 53,     'Merchant Account',  'Shortcut to merchant account');
   CALL temp_entity_type ( 54, 'Paper Client Account',  'Paper Client Account');
   CALL temp_entity_type ( 55, 'Paper Client Account',  'Shortcut to Paper Client Account');
+
+  CALL temp_entity_type ( 60,           'User Group',  'User group');
+  CALL temp_entity_type ( 61,           'User Group',  'Shortcut to user group');
 
   COMMIT;
 END $$;

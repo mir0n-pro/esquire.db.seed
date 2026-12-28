@@ -37,6 +37,7 @@
 --                    the transaction produced
 --                  ESQ_BANK_INFO removed, with ESQ_PERSON.PE_BI_PK
 -- 12/26/2026 mir0n v2.0.6 ESQ_ENTITY_TYPE: ET_ACC_FLG, ET_USR_FLG, ET_ORG_FLG, ET_LINK_FLG and ET_TREE_FLGS removed
+-- 12/27/2026 mir0n v2.0.7 ESQ_USER_GROUP and ESQ_USR_USG added
 --
 -----------------------------------
 PROMPT Creating Table 'ESQ_ADDRESS'
@@ -188,11 +189,11 @@ CREATE TABLE ESQ_ENTITY_PATH
 )
 /
 
-COMMENT ON TABLE ESQ_ENTITY_PATH IS 'Entity path: shared-PK 1-1 reference from ESQ_ORG, ESQ_USER, ESQ_ACCOUNT'
+COMMENT ON TABLE ESQ_ENTITY_PATH IS 'Entity path: shared-PK 1-1 reference from ESQ_ORG, ESQ_USER, ESQ_ACCOUNT, ESQ_USER_GROUP'
 /
-COMMENT ON COLUMN ESQ_ENTITY_PATH.EP_PK IS 'Entity primary key (same value as org_pk / usr_pk / acc_pk)'
+COMMENT ON COLUMN ESQ_ENTITY_PATH.EP_PK IS 'Entity primary key (same value as org_pk / usr_pk / acc_pk / usg_pk)'
 /
-COMMENT ON COLUMN ESQ_ENTITY_PATH.EP_ET_PK IS 'Entity kind (same value as org_et_pk / usr_et_pk / acc_et_pk)'
+COMMENT ON COLUMN ESQ_ENTITY_PATH.EP_ET_PK IS 'Entity kind (same value as org_et_pk / usr_et_pk / acc_et_pk / usg_et_pk)'
 /
 COMMENT ON COLUMN ESQ_ENTITY_PATH.EP_PATH IS 'Entity path string'
 /
@@ -389,6 +390,45 @@ COMMENT ON COLUMN ESQ_ACCOUNT.ACC_CRL_ID IS 'Correlation ID'
 COMMENT ON COLUMN ESQ_ACCOUNT.ACC_REQ_ID IS 'Request ID'
 /
 COMMENT ON COLUMN ESQ_ACCOUNT.ACC_UID IS 'Update initator user ID'
+/
+
+
+PROMPT Creating Table 'ESQ_USER_GROUP'
+CREATE TABLE ESQ_USER_GROUP
+ (USG_PK NUMBER(16,0) DEFAULT 0 NOT NULL
+ ,USG_ET_PK NUMBER(5,0) DEFAULT 0 NOT NULL
+ ,USG_NAME VARCHAR2(50) NOT NULL
+ ,USG_ORG_PK NUMBER(16,0) NOT NULL
+ ,USG_DESC VARCHAR2(1024)
+ ,USG_CREATED_TS TIMESTAMP DEFAULT SYS_EXTRACT_UTC(SYSTIMESTAMP) NOT NULL
+ ,USG_CHANGE_NO NUMBER(16,0) DEFAULT 1 NOT NULL
+ ,USG_CRL_ID VARCHAR2(64)
+ ,USG_REQ_ID VARCHAR2(64)
+ ,USG_UID VARCHAR2(16)
+ )
+/
+
+COMMENT ON TABLE ESQ_USER_GROUP IS 'User group entity'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_PK IS 'User group primary key'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_ET_PK IS 'User group type, reference to ESQ_ENTITY_TYPE'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_NAME IS 'User group name'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_ORG_PK IS 'Reference to organization unit (ESQ_ORG). Foreign key'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_DESC IS 'Entity description'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_CREATED_TS IS 'Entity created timestamp'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_CHANGE_NO IS 'Change number, raised on every update'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_CRL_ID IS 'Correlation ID'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_REQ_ID IS 'Request ID'
+/
+COMMENT ON COLUMN ESQ_USER_GROUP.USG_UID IS 'Update initator user ID'
 /
 
 
@@ -718,5 +758,19 @@ COMMENT ON TABLE ESQ_USR_ROLE IS 'Many-to-many reference ESQ_ROLE - ESQ_USER'
 COMMENT ON COLUMN ESQ_USR_ROLE.UR_ROLE_PK IS 'Refrence to ESQ_ROLE. Foreign key'
 /
 COMMENT ON COLUMN ESQ_USR_ROLE.UR_USR_PK IS 'Refrence to ESQ_USER. Foreign key'
+/
+
+PROMPT Creating Table 'ESQ_USR_USG'
+CREATE TABLE ESQ_USR_USG
+ (UU_USR_PK NUMBER(16,0) NOT NULL
+ ,UU_USG_PK NUMBER(16,0) NOT NULL
+ )
+/
+
+COMMENT ON TABLE ESQ_USR_USG IS 'Many-to-many reference ESQ_USER - ESQ_USER_GROUP: the members of a group'
+/
+COMMENT ON COLUMN ESQ_USR_USG.UU_USR_PK IS 'Reference to ESQ_USER. Foreign key'
+/
+COMMENT ON COLUMN ESQ_USR_USG.UU_USG_PK IS 'Reference to ESQ_USER_GROUP. Foreign key'
 /
 

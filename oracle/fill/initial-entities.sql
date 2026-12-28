@@ -22,6 +22,7 @@
 -- 11/21/2026 mir0n v2.0.2 Test Drivers S and M (usr_pk=16,17) au_login_id in lower case: esq-hauberk-s, esq-hauberk-m
 -- 11/24/2026 mir0n v2.0.3 Test Drivers S and M (usr_pk=16,17) removed; system entity flags usr_pk (4,5,15)
 -- 11/26/2026 mir0n v2.0.4 BLINKY (role_pk=11) for mainadmin (usr_pk=5) and the Test Driver (usr_pk=15)
+-- 12/27/2026 mir0n v2.0.7 'Demo User Group' (usg_pk=20) in Company, with usr_pk 8, 9 and 10
 --
 
 PROMPT Inital organizations
@@ -198,6 +199,20 @@ BEGIN
 	INSERT INTO esq_entity_path (ep_pk, ep_et_pk, ep_path) VALUES (13, 54, '1.2.3.10.');
 	INSERT INTO esq_account (acc_pk, acc_et_pk,   acc_id, acc_balance, acc_ccy, acc_status, acc_usr_pk,           acc_desc)
                           VALUES(13,        54,  '10013',        0.00,   'USD',         'O',         10,   'Paper Client account');
+	COMMIT;
+END;
+/
+
+PROMPT User groups
+BEGIN
+	INSERT INTO esq_entity_path (ep_pk, ep_et_pk, ep_path) VALUES (20, 60, '1.2.');
+	INSERT INTO esq_user_group (usg_pk, usg_et_pk,          usg_name, usg_org_pk,                      usg_desc)
+       VALUES                      (20,        60, 'Demo User Group',          2, 'Demonstration user group');
+    -- the members: any kind of user but the system administrator, from the group's organization down the tree
+    -- Mer Chant (Company), Department Manager and Cli Ent (Department)
+	INSERT INTO esq_usr_usg (uu_usr_pk, uu_usg_pk) VALUES ( 8, 20);
+	INSERT INTO esq_usr_usg (uu_usr_pk, uu_usg_pk) VALUES ( 9, 20);
+	INSERT INTO esq_usr_usg (uu_usr_pk, uu_usg_pk) VALUES (10, 20);
 	COMMIT;
 END;
 /

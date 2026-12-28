@@ -12,6 +12,7 @@
 --                  into this optional overlay -- like the triggers overlay, applied only when wanted.
 -- 08/11/2026 mir0n v1.2.12 the eight dedup unique indexes rekeyed to the row plus its *_CHANGE_NO,
 --                  with the correlation id out of the key
+-- 12/27/2026 mir0n v2.0.7 esq_user_group_log_dedup_uk added
 
 -- Audit-log dedup unique indexes: the (sub)entity identity plus its CHANGE NUMBER --
 --   entity-id + kind + (optional) sub-entity-id, and *_CHANGE_NO.
@@ -35,6 +36,10 @@
 -- on "higher", never on "exactly previous + 1").
 PROMPT Creating unique index 'ESQ_ACCOUNT_LOG_DEDUP_UK'
 CREATE UNIQUE INDEX esq_account_log_dedup_uk ON esq_account_log (accl_pk, accl_change_no)
+/
+
+PROMPT Creating unique index 'ESQ_USER_GROUP_LOG_DEDUP_UK'
+CREATE UNIQUE INDEX esq_user_group_log_dedup_uk ON esq_user_group_log (usgl_pk, usgl_change_no)
 /
 
 PROMPT Creating unique index 'ESQ_ORG_LOG_DEDUP_UK'

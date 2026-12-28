@@ -8,11 +8,14 @@
 --
 -- History:
 -- 02/28/2026 mir0n esq_address and esq_person deletes added
+-- 12/27/2026 mir0n v2.0.7 esq_usr_usg and esq_user_group deletes added
 -----------------------------------
 
   DELETE FROM esq_account;
   DELETE FROM esq_usr_par;
   DELETE FROM esq_usr_role;
+  DELETE FROM esq_usr_usg;
+  DELETE FROM esq_user_group;
   DELETE FROM esq_auth;
   DELETE FROM esq_address;
   DELETE FROM esq_person;

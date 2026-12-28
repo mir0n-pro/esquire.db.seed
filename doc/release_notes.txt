@@ -1,3 +1,11 @@
+12/28/2026 v2.0.7 the user group
+   - a new entity, the user group, under an organization; its members are users, and a user can be in many groups
+   - the group has a kind and a permission of its own, and a log table for the audit
+   - a demo group in Company, with an administrator, a client and a merchant
+   - a Postgres forward migration adds all of it to a database that is already seeded
+   - the recorded database version moves to 2.0.7
+   - both Oracle and Postgres branches (the forward-migration patch is Postgres-only)
+
 12/26/2026 v2.0.6 the flags of the entity types removed
    - the entity type table keeps the number, the name and the description of a kind; what a kind is and does is
      defined in the kinds file of the services

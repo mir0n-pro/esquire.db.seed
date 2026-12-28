@@ -1,5 +1,35 @@
 oracle seed changes
 
+12/28/2026 v2.0.7 the user group; DB_VERSION -> 2.0.7
+create\tables.tab
+   - ESQ_USER_GROUP and ESQ_USR_USG added
+create\tables.pfi
+   - keys and indexes of ESQ_USER_GROUP and ESQ_USR_USG; the members go with the user and with the group
+create.log\tables.tab
+   - ESQ_USER_GROUP_LOG added
+create.log\recommended.pfi
+   - USGL_ACTION_TS_I added
+create.log\delete.sql
+   - ESQ_USER_GROUP_LOG added to the drop list
+triggers\all.sql
+   - esq_user_group_briud added to the include list
+triggers\esq_user_group_briud.sql  (new)
+   - created: copies a user group into ESQ_USER_GROUP_LOG before an insert, an update and a delete
+dedup\all.sql
+   - esq_user_group_log_dedup_uk added
+fill\delete.sql
+   - esq_usr_usg and esq_user_group deletes added
+fill\esq_entity_type.sql
+   - kinds 60 and 61, the user group and its shortcut
+fill\esq_permission.sql
+   - permission 60 'User Group' (type 980, Admin)
+fill\esq_role.sql
+   - permission 60 for the admin roles: allowed for role_pk 1, 2 and 3, not for 4 and 5
+fill\initial-entities.sql
+   - 'Demo User Group' (usg_pk=20) in Company, with usr_pk 8, 9 and 10
+fill\root.sql
+   - DB_VERSION 2.0.6 -> 2.0.7
+
 12/26/2026 v2.0.6 the flags of the entity types removed; DB_VERSION -> 2.0.6
 create\tables.tab
    - ESQ_ENTITY_TYPE: ET_ACC_FLG, ET_USR_FLG, ET_ORG_FLG, ET_LINK_FLG and ET_TREE_FLGS removed
